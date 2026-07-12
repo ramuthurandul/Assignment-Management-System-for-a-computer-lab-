@@ -1,0 +1,9 @@
+Assignment Management System - System Summary Report
+Generated: 2026-07-12T20:54:39.774194900
+
+Total Students:    5
+Total Teachers:    3
+Total Subjects:    10
+Total Assignments: 6
+Total Submissions: 7
+Ungraded Submissions: 4
