@@ -1,8 +1,17 @@
 package com.ams.ui.common;
 
-import javax.swing.*;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 import javax.swing.table.JTableHeader;
-import java.awt.*;
 
 /** Shared colors, fonts, and small Swing helpers used across every screen. */
 public final class UIStyle {
@@ -40,7 +49,8 @@ public final class UIStyle {
             UIManager.put("nimbusBase", PRIMARY);
             UIManager.put("nimbusBlueGrey", new Color(0xC9, 0xD4, 0xE0));
             UIManager.put("text", TEXT_DARK);
-        } catch (Exception ignored) {
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException
+                 | UnsupportedLookAndFeelException ignored) {
             // fall back to default look and feel
         }
     }
@@ -62,7 +72,22 @@ public final class UIStyle {
         b.setBackground(Color.WHITE);
         b.setForeground(PRIMARY);
         b.setFocusPainted(false);
-        b.setBorder(BorderFactory.createLineBorder(PRIMARY));
+        b.setOpaque(true);
+        b.setContentAreaFilled(true);
+        b.setBorderPainted(false);
+        b.setBorder(BorderFactory.createEmptyBorder(8, 18, 8, 18));
+        b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        return b;
+    }
+
+    public static JButton ghostButton(String text) {
+        JButton b = new JButton(text);
+        b.setFont(FONT_BASE);
+        b.setBackground(new Color(0, 0, 0, 0));
+        b.setForeground(PRIMARY);
+        b.setFocusPainted(false);
+        b.setContentAreaFilled(false);
+        b.setBorder(BorderFactory.createEmptyBorder(8, 18, 8, 18));
         b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         return b;
     }

@@ -1,15 +1,31 @@
 package com.ams.ui.admin;
 
-import com.ams.dao.*;
+import java.awt.Component;
+import java.awt.Frame;
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+
+import com.ams.dao.AdminDAO;
+import com.ams.dao.ClassDAO;
+import com.ams.dao.StudentDAO;
+import com.ams.dao.SystemLogDAO;
+import com.ams.dao.TeacherDAO;
+import com.ams.dao.UserDAO;
 import com.ams.model.ClassRoom;
 import com.ams.model.User;
 import com.ams.ui.common.UIStyle;
 import com.ams.util.PasswordUtil;
-
-import javax.swing.*;
-import java.awt.*;
-import java.sql.SQLException;
-import java.util.List;
 
 /**
  * "Add user" / "Edit user" use cases in one dialog. When adding a
@@ -22,7 +38,7 @@ public class UserFormDialog extends JDialog {
 
     public UserFormDialog(Frame owner, User existing) {
         super(owner, existing == null ? "Add User" : "Edit User", true);
-        setSize(420, 420);
+        setSize(420, 480);
         setLocationRelativeTo(owner);
 
         JPanel panel = new JPanel();
@@ -71,8 +87,10 @@ public class UserFormDialog extends JDialog {
         status.setForeground(UIStyle.DANGER);
         status.setAlignmentX(Component.LEFT_ALIGNMENT);
 
+        JPanel saveRow = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 0, 0));
+        saveRow.setOpaque(false);
         JButton save = UIStyle.primaryButton(existing == null ? "Create User" : "Save Changes");
-        save.setAlignmentX(Component.LEFT_ALIGNMENT);
+        save.setPreferredSize(new java.awt.Dimension(140, 36));
         save.addActionListener(e -> {
             String name = nameField.getText().trim();
             String username = usernameField.getText().trim();
@@ -132,7 +150,8 @@ public class UserFormDialog extends JDialog {
 
         panel.add(status);
         panel.add(Box.createVerticalStrut(6));
-        panel.add(save);
+        saveRow.add(save);
+        panel.add(saveRow);
 
         setContentPane(panel);
     }

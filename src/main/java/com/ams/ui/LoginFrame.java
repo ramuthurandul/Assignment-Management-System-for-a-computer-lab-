@@ -1,15 +1,28 @@
 package com.ams.ui;
 
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+
 import com.ams.service.AuthService;
 import com.ams.ui.admin.AdminDashboard;
 import com.ams.ui.common.UIStyle;
 import com.ams.ui.student.StudentDashboard;
 import com.ams.ui.teacher.TeacherDashboard;
 import com.ams.util.Session;
-
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
 
 public class LoginFrame extends JFrame {
 
@@ -54,13 +67,16 @@ public class LoginFrame extends JFrame {
         form.add(passwordField);
         form.add(Box.createVerticalStrut(20));
 
+        JPanel loginButtonRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        loginButtonRow.setOpaque(false);
         JButton loginBtn = UIStyle.primaryButton("Login");
-        loginBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
-        loginBtn.addActionListener(this::onLogin);
-        form.add(loginBtn);
+        loginBtn.setPreferredSize(new Dimension(120, 36));
+        loginBtn.addActionListener(e -> onLogin());
+        loginButtonRow.add(loginBtn);
+        form.add(loginButtonRow);
 
         // Enter key in password field triggers login too
-        passwordField.addActionListener(this::onLogin);
+        passwordField.addActionListener(e -> onLogin());
 
         form.add(Box.createVerticalStrut(10));
         statusLabel.setForeground(UIStyle.DANGER);
@@ -85,7 +101,7 @@ public class LoginFrame extends JFrame {
         return l;
     }
 
-    private void onLogin(ActionEvent e) {
+    private void onLogin() {
         String username = usernameField.getText().trim();
         String password = new String(passwordField.getPassword());
 

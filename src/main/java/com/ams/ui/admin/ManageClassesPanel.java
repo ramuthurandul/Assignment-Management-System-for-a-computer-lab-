@@ -1,15 +1,22 @@
 package com.ams.ui.admin;
 
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.sql.SQLException;
+import java.util.List;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+
 import com.ams.dao.ClassDAO;
 import com.ams.dao.SystemLogDAO;
 import com.ams.model.ClassRoom;
 import com.ams.ui.common.UIStyle;
-
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.sql.SQLException;
-import java.util.List;
 
 /** "Manage classes" use case. */
 public class ManageClassesPanel extends JPanel {
@@ -32,7 +39,8 @@ public class ManageClassesPanel extends JPanel {
 
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         actions.setOpaque(false);
-        JButton refresh = UIStyle.secondaryButton("Refresh");
+        //JButton refresh = UIStyle.secondaryButton("Refresh");
+        JButton refresh = UIStyle.primaryButton("Refresh");
         refresh.addActionListener(e -> loadData());
         JButton add = UIStyle.primaryButton("Add Class");
         add.addActionListener(e -> addClass());

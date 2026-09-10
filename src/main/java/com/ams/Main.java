@@ -1,9 +1,9 @@
 package com.ams;
 
+import javax.swing.SwingUtilities;
+
 import com.ams.ui.LoginFrame;
 import com.ams.ui.common.UIStyle;
-
-import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
